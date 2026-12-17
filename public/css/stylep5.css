@@ -1,0 +1,310 @@
+
+/* ==================================
+   PAGE 5 - 6 CHOSES QUE J'AIME
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.reasons-page {
+    min-height: 100vh;
+    width: 100%;
+
+    background-image: url("../images/bg5.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: clamp(220px, 29vh, 275px) 7% 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==================================
+   GRID DES CARTES
+================================== */
+
+.reasons-grid {
+    width: 100%;
+    max-width: 900px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==================================
+   CARTE
+================================== */
+
+.reason-card {
+    width: 100%;
+    height: 145px;
+
+    border: none;
+    background: transparent;
+    padding: 0;
+
+    cursor: pointer;
+    perspective: 1000px;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card-inner {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+/* Animation flip */
+
+.reason-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FACE AVANT ET ARRIERE */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    border: 2px solid #e9c3b5;
+    border-radius: 8px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    box-shadow: 0 8px 20px rgba(100, 30, 40, 0.18);
+}
+
+/* ==================================
+   FACE AVANT
+================================== */
+
+.card-front {
+    background: linear-gradient(
+        145deg,
+        #fff8ed,
+        #f8e2d8,
+        #f4d2ca
+    );
+
+    color: #86243a;
+}
+
+.card-front::before {
+    content: "♡";
+
+    position: absolute;
+    top: 7px;
+    right: 12px;
+
+    font-size: 16px;
+    color: #a42e46;
+}
+
+.card-number {
+    position: absolute;
+    top: 10px;
+    left: 13px;
+
+    font-size: 13px;
+    color: #a85b68;
+}
+
+.card-heart {
+    font-size: 42px;
+    color: #9d1735;
+
+    margin-bottom: 5px;
+
+    transition: transform 0.3s ease;
+}
+
+.reason-card:hover .card-heart {
+    transform: scale(1.2);
+}
+
+.card-hint {
+    font-size: 13px;
+    color: #8e4652;
+}
+
+/* ==================================
+   FACE ARRIERE
+================================== */
+
+.card-back {
+    transform: rotateY(180deg);
+
+    background: linear-gradient(
+        145deg,
+        #922d47,
+        #762037
+    );
+
+    color: #fff4e9;
+
+    border-color: #e9c3b5;
+
+    text-align: center;
+}
+
+.back-heart {
+    font-size: 25px;
+    color: #f5c7c5;
+
+    margin-bottom: 10px;
+}
+
+.card-message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #fff8f0;
+}
+
+/* ==================================
+   BOUTON PAGE SUIVANTE
+================================== */
+
+.next-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.next-button {
+    padding: 13px 30px;
+
+    background: #8b2038;
+    color: #fff5ed;
+
+    border: 2px solid #f4c9c1;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(90, 20, 35, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.next-button:hover {
+    background: #a82e4a;
+    transform: translateY(-3px);
+}
+
+/* ==================================
+   TABLETTE
+================================== */
+
+@media (max-width: 900px) {
+
+    .reasons-page {
+        padding: 230px 5% 35px;
+        background-attachment: scroll;
+    }
+
+    .reasons-grid {
+        gap: 15px;
+    }
+
+    .reason-card {
+        height: 135px;
+    }
+
+    .card-message {
+        font-size: 14px;
+    }
+}
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 550px) {
+
+    .reasons-page {
+        padding: 190px 18px 30px;
+
+        background-size: auto 100%;
+        background-position: center top;
+        background-attachment: scroll;
+    }
+
+    .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .reason-card {
+        height: 145px;
+    }
+
+    .card-message {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .next-button {
+        font-size: 14px;
+        padding: 12px 22px;
+    }
+}
+
+/* PETITS TELEPHONES */
+
+@media (max-width: 350px) {
+
+    .reason-card {
+        height: 130px;
+    }
+
+    .card-message {
+        font-size: 12px;
+    }
+}
+
+/* ACCESSIBILITE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-inner {
+        transition: none;
+    }
+}

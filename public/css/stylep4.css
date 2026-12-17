@@ -1,0 +1,379 @@
+
+/* ==============================
+   PAGE 4 - NOS SOUVENIRS
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.memories-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 6% 35px;
+    background-image: url("../images/bg4.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    text-align: center;
+    direction: rtl;
+}
+
+/* ==============================
+   TITRE ET SOUS-TITRE
+============================== */
+
+.memories-header {
+    margin-bottom: 45px;
+}
+
+.memories-header h1 {
+    color: #741d3c;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 8px rgba(120, 30, 60, 0.12);
+}
+
+.memories-header p {
+    color: #754454;
+    font-size: clamp(15px, 1.8vw, 19px);
+    line-height: 1.8;
+}
+
+/* ==============================
+   GALERIE DES 6 PHOTOS
+============================== */
+
+.photo-gallery {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto 45px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    align-items: center;
+    justify-items: center;
+}
+
+/* Cadre polaroid */
+
+.photo-card {
+    width: 100%;
+    max-width: 310px;
+    padding: 12px 12px 18px;
+
+    background: #fffaf5;
+    border: 1px solid rgba(130, 70, 85, 0.15);
+    border-radius: 4px;
+
+    box-shadow: 0 7px 20px rgba(80, 30, 45, 0.16);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Petite rotation des cadres */
+
+.photo-card:nth-child(1) {
+    transform: rotate(-2deg);
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(1.5deg);
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.photo-card:nth-child(4) {
+    transform: rotate(1.5deg);
+}
+
+.photo-card:nth-child(5) {
+    transform: rotate(-1.5deg);
+}
+
+.photo-card:nth-child(6) {
+    transform: rotate(2deg);
+}
+
+/* Effet au survol */
+
+.photo-card:hover {
+    transform: translateY(-8px) rotate(0deg);
+    box-shadow: 0 14px 28px rgba(80, 30, 45, 0.22);
+}
+
+/* Images normales : elles ne sont PAS agrandies */
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 2px;
+    cursor: zoom-in;
+}
+
+/* Légendes */
+
+.photo-card p {
+    color: #7a344d;
+    font-size: 15px;
+    margin-top: 13px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   LIGHTBOX - PHOTO AGRANDIE
+============================== */
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    background: rgba(35, 5, 18, 0.90);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.image-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Photo agrandie uniquement dans le lightbox */
+
+.image-lightbox img {
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    padding: 10px;
+    background: #fffaf5;
+    border-radius: 4px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    cursor: default;
+}
+
+/* Bouton fermer */
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 30px;
+
+    color: white;
+    background: transparent;
+    border: none;
+
+    font-size: 42px;
+    font-weight: normal;
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.2);
+}
+
+/* ==============================
+   BOUTON PAGE SUIVANTE
+============================== */
+
+.next-section {
+    margin-top: 25px;
+    padding-bottom: 20px;
+}
+
+.next-button {
+    padding: 14px 32px;
+
+    background: #842b4b;
+    color: #fff8f5;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(100, 25, 50, 0.20);
+
+    transition: all 0.3s ease;
+}
+
+.next-button span {
+    margin: 0 7px;
+}
+
+.next-button:hover {
+    background: #a23c60;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(100, 25, 50, 0.28);
+}
+
+/* ==============================
+   TABLETTES
+============================== */
+
+@media (max-width: 900px) {
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+
+    .photo-card {
+        max-width: 320px;
+    }
+
+    .photo-card img {
+        height: 230px;
+    }
+
+    .memories-page {
+        padding: 35px 5%;
+    }
+}
+
+/* ==============================
+   TELEPHONES
+============================== */
+
+@media (max-width: 550px) {
+
+    .memories-page {
+        padding: 30px 18px;
+        background-attachment: scroll;
+    }
+
+    .memories-header {
+        margin-bottom: 30px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .photo-card {
+        width: 90%;
+        max-width: 330px;
+    }
+
+    .photo-card img {
+        height: 230px;
+    }
+
+    .photo-card p {
+        font-size: 14px;
+    }
+
+    .next-button {
+        padding: 12px 25px;
+        font-size: 15px;
+    }
+
+    .image-lightbox {
+        padding: 15px;
+    }
+
+    .image-lightbox img {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 18px;
+        font-size: 36px;
+    }
+}
+
+/* Fenêtre d'agrandissement des photos */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(35, 15, 25, 0.88);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Affichage de la fenêtre */
+.image-modal.show {
+    display: flex;
+}
+
+/* Photo agrandie */
+.expanded-image {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 10px solid #fff8f2;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    animation: zoomPhoto 0.3s ease;
+}
+
+/* Bouton fermer */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.close-modal:hover {
+    color: #f4b6c2;
+}
+
+@keyframes zoomPhoto {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Indiquer que les photos sont cliquables */
+.photo-card img {
+    cursor: zoom-in;
+}

@@ -1,0 +1,462 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: #420b17;
+}
+
+.birthday-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("../images/bg6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Music button */
+
+.music-button {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #f7d9ad;
+    border-radius: 50%;
+    background: rgba(90, 10, 28, 0.75);
+    color: #ffe4bb;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: scale(1.12);
+    background: #8b2946;
+}
+
+.music-button.playing {
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    50% {
+        box-shadow: 0 0 20px #ffd99d;
+    }
+}
+
+/* Buttons area */
+
+.actions {
+    position: absolute;
+    top: 48%;
+    left: 43%;
+    width: 34%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+.action-button {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 22px;
+    border-radius: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: clamp(17px, 2vw, 24px);
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.greeting-button {
+    background: #f8e0c4;
+    color: #711c30;
+    border: 2px solid #d9a16d;
+    box-shadow: 0 0 18px #ffc58b55;
+}
+
+.greeting-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #ffcf9c;
+}
+
+.button-icon {
+    font-size: 27px;
+}
+
+.arrow {
+    font-size: 30px;
+}
+
+.wish-button {
+    background: linear-gradient(135deg, #8b1838, #570c23);
+    color: #ffe6c0;
+    border: 2px solid #e8b47c;
+    box-shadow: 0 0 18px #e7a15c66;
+}
+
+.wish-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 28px #ffbf78;
+}
+
+.magic-icon {
+    color: #ffdf9e;
+    font-size: 24px;
+}
+
+/* Modal */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 3, 12, 0.78);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 20;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: min(500px, 95%);
+    padding: 45px 35px;
+    text-align: center;
+    background: #fff0df;
+    color: #702139;
+    border: 2px solid #d9a16d;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #f6c58b55;
+    animation: modalAppear 0.6s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: #702139;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-heart {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #a12e4e;
+}
+
+.modal-content h2 {
+    font-size: 27px;
+    margin-bottom: 22px;
+    font-style: italic;
+}
+
+.modal-content p {
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.modal-decoration {
+    margin-top: 25px;
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    z-index: 30;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(800deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+    .birthday-page {
+        min-height: 100svh;
+        background-size: auto 100%;
+        background-position: center;
+    }
+
+    .actions {
+        top: 48%;
+        left: 39%;
+        width: 55%;
+        gap: 15px;
+    }
+
+    .action-button {
+        min-height: 52px;
+        padding: 9px;
+        gap: 7px;
+        font-size: 14px;
+    }
+
+    .button-icon,
+    .magic-icon {
+        font-size: 19px;
+    }
+
+    .music-button {
+        width: 43px;
+        height: 43px;
+        font-size: 22px;
+    }
+
+    .modal-content {
+        padding: 40px 22px;
+    }
+
+    .modal-content h2 {
+        font-size: 22px;
+    }
+
+    .modal-content p {
+        font-size: 15px;
+    }
+}
+
+/* Magical Make a Wish effect */
+
+.wish-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.wish-button:active {
+    transform: scale(0.95);
+}
+
+.wish-button.magic-active {
+    animation: wishGlow 1s ease-in-out 2;
+}
+
+@keyframes wishGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px #e8b47c;
+    }
+    50% {
+        box-shadow: 0 0 40px #ffd88f, 0 0 60px #a52e4d;
+    }
+}
+
+.modal.show .modal-heart {
+    animation: heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+.wish-button:disabled {
+    cursor: default;
+    opacity: 0.9;
+    transform: none;
+}
+
+/* Magical stars */
+
+.magic-star {
+    position: absolute;
+    z-index: 8;
+    color: #ffe3a5;
+    font-size: 25px;
+    pointer-events: none;
+    text-shadow: 0 0 10px #ffd477, 0 0 20px #fff0bc;
+    animation: starMagic 2s ease-in-out forwards;
+}
+
+@keyframes starMagic {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.4) rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(180deg);
+    }
+}
+
+/* Candle smoke */
+
+.candle-smoke {
+    position: absolute;
+    z-index: 7;
+    width: 24px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(235, 220, 205, 0.65),
+        rgba(235, 220, 205, 0) 70%
+    );
+    filter: blur(4px);
+    pointer-events: none;
+    animation: smokeRise 2.2s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.4);
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(2);
+    }
+}
+
+/* Magical atmosphere */
+
+.birthday-page.wish-moment::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+        circle at 23% 38%,
+        rgba(255, 205, 120, 0.16),
+        transparent 35%
+    );
+    animation: birthdayGlow 2s ease-in-out 2;
+}
+
+@keyframes birthdayGlow {
+    0%, 100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Hide candle flames */
+
+.flame-cover {
+    position: absolute;
+    z-index: 9;
+    width: 3.5%;
+    height: 9%;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(80, 17, 10, 0.95) 0%,
+        rgba(100, 30, 15, 0.75) 45%,
+        rgba(100, 30, 15, 0) 100%
+    );
+
+    animation: flameDisappear 0.6s ease-out forwards;
+}
+
+@keyframes flameDisappear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Soft candle smoke */
+
+.candle-smoke {
+    position: absolute;
+    z-index: 10;
+    width: 22px;
+    height: 35px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(245, 225, 205, 0.7),
+        rgba(245, 225, 205, 0) 70%
+    );
+    filter: blur(5px);
+    pointer-events: none;
+    animation: smokeRise 2.5s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.4);
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(1.8);
+    }
+}

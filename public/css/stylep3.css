@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+.envelope-page {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+
+    background-image: url("../images/bg3.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Zone cliquable sur le sceau */
+.seal-button {
+    position: absolute;
+    top: 67%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 10%;
+    height: 12%;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Petit effet au survol */
+.seal-button:hover {
+    box-shadow: 0 0 20px rgba(130, 15, 45, 0.35);
+}
+
+/* Lettre cachée */
+.letter-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%) scale(0.85);
+
+    width: min(70%, 600px);
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 35px 30px;
+
+    background: rgba(255, 243, 235, 0.97);
+    border: 2px solid #d99ba5;
+    border-radius: 18px;
+
+    box-shadow: 0 12px 40px rgba(70, 10, 25, 0.3);
+
+    text-align: center;
+    color: #74142d;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s ease;
+    z-index: 5;
+}
+
+.letter-card.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+
+    background: none;
+    border: none;
+    color: #85132f;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.letter-decoration {
+    color: #a64b5d;
+    font-size: clamp(14px, 1.8vw, 21px);
+    margin-bottom: 18px;
+}
+
+.letter-card h1 {
+    font-size: clamp(25px, 3vw, 36px);
+    margin-bottom: 22px;
+}
+
+.letter-text {
+    font-size: clamp(16px, 1.8vw, 21px);
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.signature {
+    font-size: clamp(15px, 1.7vw, 20px);
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.next-button {
+    background: linear-gradient(135deg, #9d1739, #681027);
+    color: white;
+
+    border: 1px solid #f4c7ce;
+    border-radius: 35px;
+
+    padding: 12px 28px;
+    font-size: clamp(13px, 1.5vw, 18px);
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.next-button:hover {
+    background: #b12c50;
+}
+
+@media (max-width: 600px) {
+    .letter-card {
+        width: 88%;
+        padding: 35px 20px;
+    }
+
+    .seal-button {
+        width: 15%;
+        height: 12%;
+    }
+}

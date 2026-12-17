@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ♡</title>
+    <link rel="stylesheet" href="../css/stylep6.css">
+</head>
+
+<body>
+
+    <main class="birthday-page">
+
+        <!-- Music -->
+        <audio id="birthdaySong" loop>
+            <source src="../audio/birthday-song.mp3" type="audio/mpeg">
+        </audio>
+
+        <button id="musicButton" class="music-button" aria-label="Musique">
+            <span id="musicIcon">♫</span>
+        </button>
+
+        <!-- Interactive buttons -->
+        <section class="actions">
+
+            <button id="greetingButton" class="action-button greeting-button">
+                <span class="button-icon">♡</span>
+                <span>كل عام وأنت بخير</span>
+                <span class="arrow">›</span>
+            </button>
+
+            <button id="wishButton" class="action-button wish-button">
+                <span class="magic-icon">✧</span>
+                <span>Make a Wish</span>
+                <span class="magic-icon">✨</span>
+            </button>
+
+        </section>
+
+        <!-- Modal -->
+        <div id="messageModal" class="modal">
+            <div class="modal-content">
+                <button id="closeModal" class="close-button">×</button>
+                <div class="modal-heart">♡</div>
+                <h2 id="modalTitle"></h2>
+                <p id="modalText"></p>
+                <div class="modal-decoration">With love ♡</div>
+            </div>
+        </div>
+
+        <!-- Confetti -->
+        <div id="confettiContainer"></div>
+
+    </main>
+
+    <script src="../js/scriptp6.js"></script>
+</body>
+</html>
